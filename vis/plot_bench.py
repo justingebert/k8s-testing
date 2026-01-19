@@ -146,7 +146,7 @@ def plot_latency_percentiles(percentiles: pd.DataFrame, output_dir: Path) -> Non
     base_colors = {
         "file-disk": "#1f77b4",   # blue
         "file-memory": "#d62728", # red
-        "net": "#2ca02c",        # green
+        "network - HTTP/TCP": "#2ca02c",        # green
     }
 
     # Percentile-specific style: darker for p50, lighter for p95/p99
@@ -297,18 +297,19 @@ def main():
     run_dir = find_latest_run()
     print(f"📊 Using latest run: {run_dir.name}\n")
 
+    run_dir = Path(__file__).parent.parent / "results" / "runs" / "251229_1545_same-node_http8080_emptyDir"
     df = load_benchmark_data(run_dir)
 
     output_dir = run_dir / "plots"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print("Computing aggregations...")
-    percentiles = compute_latency_percentiles(df)
+    #percentiles = compute_latency_percentiles(df)
     thr_stats = compute_throughput_stats(df)
     transfer_stats = compute_transfer_time_stats(df)
 
     print("Generating plots...\n")
-    plot_latency_percentiles(percentiles, output_dir)
+    #plot_latency_percentiles(percentiles, output_dir)
     plot_throughput(thr_stats, output_dir)
     plot_transfer_time_comparison(transfer_stats, output_dir)
 
